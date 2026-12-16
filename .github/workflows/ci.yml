@@ -1,0 +1,57 @@
+name: CI
+
+# When to run: on every pull request into main, and on every push to main
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Least privilege: the pipeline can only read the repo
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # Job 1: work out which parts of the monorepo changed
+  changes:
+    name: Detect changed services
+    runs-on: ubuntu-latest
+    outputs:
+      ledger: ${{ steps.filter.outputs.ledger }}
+      ai: ${{ steps.filter.outputs.ai }}
+      web: ${{ steps.filter.outputs.web }}
+      infra: ${{ steps.filter.outputs.infra }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Find changed folders
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            ledger:
+              - 'services/ledger-service/**'
+            ai:
+              - 'services/ai-service/**'
+            web:
+              - 'services/web-app/**'
+            infra:
+              - 'infra/**'
+
+      - name: Show what changed
+        run: |
+          echo "ledger-service changed: ${{ steps.filter.outputs.ledger }}"
+          echo "ai-service changed:     ${{ steps.filter.outputs.ai }}"
+          echo "web-app changed:        ${{ steps.filter.outputs.web }}"
+          echo "infra changed:          ${{ steps.filter.outputs.infra }}"
+
+  # Job 2: the single check that branch protection will require
+  ci-gate:
+    name: CI gate
+    needs: changes
+    runs-on: ubuntu-latest
+    steps:
+      - name: All checks passed
+        run: echo "Pipeline skeleton OK. Build and test jobs arrive in ACFO-2 and ACFO-3."

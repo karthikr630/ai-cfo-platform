@@ -1,0 +1,10 @@
+# Who reviews what. In the full team these map to squad teams.
+# Default owner for everything
+*                           @karthikr630
+
+/services/ledger-service/   @karthikr630   # Squad 2: Ledger and Reporting
+/services/ai-service/       @karthikr630   # Squad 3: AI Copilot
+/services/web-app/          @karthikr630   # Squad 5: Experience
+/infra/                     @karthikr630   # Platform / DevOps
+/.github/                   @karthikr630   # Platform / DevOps
+/docs/adr/                  @karthikr630   # Chief Architect

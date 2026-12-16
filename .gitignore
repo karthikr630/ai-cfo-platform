@@ -1,0 +1,35 @@
+# ---- Secrets (never commit these) ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- Java (ledger-service) ----
+target/
+*.class
+.gradle/
+build/
+
+# ---- Python (ai-service) ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# ---- Node / React (web-app) ----
+node_modules/
+dist/
+coverage/
+
+# ---- Terraform (infra) ----
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# ---- Editors and OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
